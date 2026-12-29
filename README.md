@@ -29,7 +29,7 @@ that step. The project's main scene is the final step.
 ## Tests
 
 ```sh
-godot --headless --path . -s res://tests/run_tests.gd
+godot --headless --fixed-fps 60 --path . -s res://tests/run_tests.gd
 ```
 
 ## Support
