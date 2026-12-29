@@ -1,0 +1,110 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://steps/step_03_one_button/corridor.gd" id="1_corridor"]
+[ext_resource type="PackedScene" path="res://steps/step_03_one_button/lamp.tscn" id="2_lamp"]
+[ext_resource type="Material" path="res://materials/floor.tres" id="3_floor"]
+[ext_resource type="Material" path="res://materials/wall.tres" id="4_wall"]
+[ext_resource type="Material" path="res://materials/ceiling.tres" id="5_ceiling"]
+[ext_resource type="Material" path="res://materials/door.tres" id="6_door"]
+[ext_resource type="Material" path="res://materials/prop.tres" id="7_prop"]
+
+[node name="Corridor" type="Node3D"]
+script = ExtResource("1_corridor")
+
+[node name="Shell" type="CSGCombiner3D" parent="."]
+
+[node name="Floor" type="CSGBox3D" parent="Shell"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, -22.06)
+size = Vector3(3.6, 0.2, 44)
+material = ExtResource("3_floor")
+
+[node name="Ceiling" type="CSGBox3D" parent="Shell"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.9, -22.06)
+size = Vector3(3.6, 0.2, 44)
+material = ExtResource("5_ceiling")
+
+[node name="WallLeft" type="CSGBox3D" parent="Shell"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.7, 1.4, -22.06)
+size = Vector3(0.2, 2.8, 44)
+material = ExtResource("4_wall")
+
+[node name="WallRight" type="CSGBox3D" parent="Shell"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7, 1.4, -22.06)
+size = Vector3(0.2, 2.8, 44)
+material = ExtResource("4_wall")
+
+[node name="WallEnd" type="CSGBox3D" parent="Shell"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, -44.16)
+size = Vector3(3.6, 2.8, 0.2)
+material = ExtResource("4_wall")
+
+[node name="WallNear" type="CSGBox3D" parent="Shell"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, -0.13)
+size = Vector3(3.2, 2.8, 0.14)
+material = ExtResource("4_wall")
+
+[node name="Doorway" type="CSGBox3D" parent="Shell/WallNear"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.375, 0)
+operation = 2
+size = Vector3(2, 2.25, 0.4)
+material = ExtResource("4_wall")
+
+[node name="RoomDoors" type="Node3D" parent="."]
+
+[node name="Frame0" type="CSGBox3D" parent="RoomDoors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.58, 1.095, -5.5)
+size = Vector3(0.06, 2.21, 1.16)
+material = ExtResource("7_prop")
+
+[node name="Door0" type="CSGBox3D" parent="RoomDoors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.55, 1.04, -5.5)
+size = Vector3(0.06, 2.08, 0.96)
+material = ExtResource("6_door")
+
+[node name="Frame1" type="CSGBox3D" parent="RoomDoors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.58, 1.095, -9)
+size = Vector3(0.06, 2.21, 1.16)
+material = ExtResource("7_prop")
+
+[node name="Door1" type="CSGBox3D" parent="RoomDoors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 1.04, -9)
+size = Vector3(0.06, 2.08, 0.96)
+material = ExtResource("6_door")
+
+[node name="Frame2" type="CSGBox3D" parent="RoomDoors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.58, 1.095, -14.5)
+size = Vector3(0.06, 2.21, 1.16)
+material = ExtResource("7_prop")
+
+[node name="Door2" type="CSGBox3D" parent="RoomDoors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.55, 1.04, -14.5)
+size = Vector3(0.06, 2.08, 0.96)
+material = ExtResource("6_door")
+
+[node name="Frame3" type="CSGBox3D" parent="RoomDoors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.58, 1.095, -18)
+size = Vector3(0.06, 2.21, 1.16)
+material = ExtResource("7_prop")
+
+[node name="Door3" type="CSGBox3D" parent="RoomDoors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.55, 1.04, -18)
+size = Vector3(0.06, 2.08, 0.96)
+material = ExtResource("6_door")
+
+[node name="Frame4" type="CSGBox3D" parent="RoomDoors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.58, 1.095, -23.5)
+size = Vector3(0.06, 2.21, 1.16)
+material = ExtResource("7_prop")
+
+[node name="Door4" type="CSGBox3D" parent="RoomDoors"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.55, 1.04, -23.5)
+size = Vector3(0.06, 2.08, 0.96)
+material = ExtResource("6_door")
+
+[node name="Lamp1" parent="." instance=ExtResource("2_lamp")]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 2.38, -3.4)
+omni_range = 7.0
+
+[node name="Lamp2" parent="." instance=ExtResource("2_lamp")]
+transform = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 0, 2.38, -10)
+light_energy = 0.2

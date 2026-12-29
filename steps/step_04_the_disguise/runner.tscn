@@ -1,0 +1,74 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://steps/step_04_the_disguise/runner.gd" id="1_runner"]
+[ext_resource type="PackedScene" path="res://steps/step_04_the_disguise/character.tscn" id="2_character"]
+[ext_resource type="AudioStream" path="res://steps/step_04_the_disguise/footsteps.tres" id="3_footsteps"]
+[ext_resource type="Material" path="res://steps/step_04_the_disguise/eyes.tres" id="4_eyes"]
+[ext_resource type="AudioStream" path="res://sounds/bang.ogg" id="5_bang"]
+[ext_resource type="AudioStream" path="res://sounds/eyes.ogg" id="6_eyes"]
+[ext_resource type="AudioStream" path="res://sounds/growl.ogg" id="7_growl"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_eye"]
+material = ExtResource("4_eyes")
+radius = 0.0007
+height = 0.0014
+radial_segments = 16
+rings = 8
+
+[node name="Runner" type="Node3D"]
+script = ExtResource("1_runner")
+
+[node name="Character" parent="." instance=ExtResource("2_character")]
+
+[node name="Head" type="BoneAttachment3D" parent="Character/Root/Skeleton3D" index="1"]
+bone_name = "Head"
+
+[node name="Eyes" type="Node3D" parent="Character/Root/Skeleton3D/Head"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0047, 0.00475)
+
+[node name="Left" type="MeshInstance3D" parent="Character/Root/Skeleton3D/Head/Eyes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0018, 0, 0)
+cast_shadow = 0
+mesh = SubResource("SphereMesh_eye")
+
+[node name="Right" type="MeshInstance3D" parent="Character/Root/Skeleton3D/Head/Eyes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0018, 0, 0)
+cast_shadow = 0
+mesh = SubResource("SphereMesh_eye")
+
+[node name="Glow" type="OmniLight3D" parent="Character/Root/Skeleton3D/Head/Eyes"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.006)
+light_color = Color(1, 0.08, 0.04, 1)
+light_energy = 0.12
+omni_range = 0.8
+light_cull_mask = 4294967293
+
+[node name="StepSound" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("3_footsteps")
+unit_size = 6.0
+max_db = 0.0
+bus = &"SFX"
+
+[node name="StepTimer" type="Timer" parent="."]
+
+[node name="BangSound" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("5_bang")
+pitch_scale = 0.6
+bus = &"SFX"
+
+[node name="EyesSound" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("6_eyes")
+unit_size = 10.0
+max_db = 0.0
+bus = &"SFX"
+
+[node name="GrowlSound" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("7_growl")
+unit_size = 6.0
+max_db = 0.0
+pitch_scale = 0.6
+bus = &"SFX"
+
+[connection signal="timeout" from="StepTimer" to="StepSound" method="play"]
+
+[editable path="Character"]

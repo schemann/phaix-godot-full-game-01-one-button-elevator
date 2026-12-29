@@ -1,0 +1,103 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://steps/step_03_one_button/corridor.tscn" id="1_corridor"]
+[ext_resource type="PackedScene" path="res://steps/step_03_one_button/elevator.tscn" id="2_elevator"]
+[ext_resource type="Script" path="res://steps/step_03_one_button/game.gd" id="3_game"]
+[ext_resource type="AudioStream" path="res://sounds/got_in.ogg" id="4_got_in"]
+
+[sub_resource type="Environment" id="Environment_main"]
+background_mode = 1
+background_color = Color(0, 0, 0, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.5, 0.55, 0.7, 1)
+ambient_light_energy = 0.01
+tonemap_mode = 2
+fog_enabled = true
+fog_light_color = Color(0.004, 0.005, 0.008, 1)
+fog_density = 0.025
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.012
+volumetric_fog_albedo = Color(0.85, 0.88, 0.95, 1)
+volumetric_fog_length = 30.0
+glow_enabled = true
+glow_strength = 2.0
+sdfgi_enabled = true
+sdfgi_use_occlusion = true
+sdfgi_read_sky_light = false
+sdfgi_cascades = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button"]
+bg_color = Color(1, 0.62, 0.1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pressed"]
+bg_color = Color(0.7, 0.4, 0.05, 1)
+
+[node name="Main" type="Node3D"]
+script = ExtResource("3_game")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_main")
+
+[node name="Corridor" parent="." instance=ExtResource("1_corridor")]
+
+[node name="Elevator" parent="." instance=ExtResource("2_elevator")]
+
+[node name="Camera3D" type="Camera3D" parent="Elevator"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 2.1)
+fov = 54.0
+
+[node name="Runners" type="Node3D" parent="."]
+
+[node name="GotInSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_got_in")
+volume_db = 3.0
+pitch_scale = 0.7
+bus = &"SFX"
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="CloseButton" type="Button" parent="HUD"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -190.0
+offset_top = -96.0
+offset_right = 190.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.05, 0.04, 0.03, 1)
+theme_override_colors/font_focus_color = Color(0.05, 0.04, 0.03, 1)
+theme_override_colors/font_hover_color = Color(0.05, 0.04, 0.03, 1)
+theme_override_colors/font_pressed_color = Color(0.05, 0.04, 0.03, 1)
+theme_override_font_sizes/font_size = 48
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+theme_override_styles/hover = SubResource("StyleBoxFlat_button")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_pressed")
+theme_override_styles/focus = SubResource("StyleBoxFlat_button")
+action_mode = 0
+text = "CLOSE"
+
+[node name="SavedLabel" type="Label" parent="HUD"]
+offset_left = 32.0
+offset_top = 20.0
+offset_right = 332.0
+offset_bottom = 80.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 40
+text = "SAVED 0"
+
+[node name="EndLabel" type="Label" parent="HUD"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 90.0
+offset_bottom = 210.0
+grow_horizontal = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 0.9)
+theme_override_constants/outline_size = 16
+theme_override_font_sizes/font_size = 96
+horizontal_alignment = 1
+vertical_alignment = 1

@@ -1,0 +1,32 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Phaix One Full Game 01 - One-Button Elevator Horror"
+run/main_scene="res://steps/step_04_the_disguise/main.tscn"
+config/features=PackedStringArray("4.8")
+config/use_custom_user_dir=true
+config/custom_user_dir_name="phaix-godot-full-game-01"
+
+[debug]
+
+gdscript/warnings/untyped_declaration=1
+
+[display]
+
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[physics]
+
+3d/physics_engine="Jolt Physics"

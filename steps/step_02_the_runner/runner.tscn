@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://steps/step_02_the_runner/runner.gd" id="1_runner"]
+[ext_resource type="PackedScene" path="res://steps/step_02_the_runner/character.tscn" id="2_character"]
+[ext_resource type="AudioStream" path="res://steps/step_02_the_runner/footsteps.tres" id="3_footsteps"]
+
+[node name="Runner" type="Node3D"]
+script = ExtResource("1_runner")
+
+[node name="Character" parent="." instance=ExtResource("2_character")]
+
+[node name="StepSound" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("3_footsteps")
+unit_size = 6.0
+max_db = 0.0
+bus = &"SFX"
+
+[node name="StepTimer" type="Timer" parent="."]
+
+[connection signal="timeout" from="StepTimer" to="StepSound" method="play"]
